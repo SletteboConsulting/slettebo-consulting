@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slettebo Consulting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #1a2744;
+    --navy-deep: #111b33;
+    --white: #ffffff;
+    --off-white: #f8f8f6;
+    --muted: #6b7280;
+    --light: #9ca3af;
+    --border-light: rgba(26,39,68,0.1);
+    --border-dark: rgba(255,255,255,0.09);
+    --nav-h: 96px;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--navy-deep); color: var(--white); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 0 5rem; height: var(--nav-h);
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--white); border-bottom: 1px solid var(--border-light);
+  }
+  .nav-logo { display: flex; align-items: center; text-decoration: none; }
+  .nav-logo img { height: 70px; width: auto; display: block; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.75rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--navy); }
+  .nav-scrolled { box-shadow: 0 1px 0 rgba(26,39,68,0.12); }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+  .hamburger span { display: block; width: 22px; height: 1.5px; background: var(--navy); transition: all 0.25s; }
+  .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  .mobile-menu {
+    display: none; position: fixed; top: var(--nav-h); left: 0; right: 0; z-index: 99;
+    background: var(--white); border-bottom: 1px solid var(--border-light);
+    padding: 1.5rem 2rem; flex-direction: column; gap: 1.25rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { font-size: 0.85rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .mobile-menu a:hover { color: var(--navy); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; background: var(--navy-deep);
+    display: flex; align-items: center;
+    padding: 0 5rem; padding-top: var(--nav-h);
+    position: relative; overflow: hidden;
+  }
+
+  /* Geometric pattern on right side */
+  .hero-pattern {
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 45%;
+    pointer-events: none;
+  }
+
+  .hero-pattern svg {
+    width: 100%; height: 100%;
+  }
+
+  .hero-inner {
+    max-width: 1100px; width: 100%; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 8rem; align-items: center;
+    position: relative; z-index: 1;
+  }
+
+  .hero h1 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 400; color: var(--white); line-height: 1.2; margin-bottom: 2rem;
+    opacity: 0; transform: translateY(20px); animation: fadeUp 0.8s ease 0.1s forwards;
+  }
+  .hero p {
+    font-size: 0.95rem; font-weight: 300;
+    color: rgba(255,255,255,0.55); line-height: 1.85; margin-bottom: 2.5rem;
+    opacity: 0; transform: translateY(20px); animation: fadeUp 0.8s ease 0.3s forwards;
+  }
+  .hero-cta {
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--white); border-bottom: 1px solid rgba(255,255,255,0.35);
+    padding-bottom: 2px; text-decoration: none; transition: border-color 0.2s; display: inline-block;
+    opacity: 0; transform: translateY(20px); animation: fadeUp 0.8s ease 0.5s forwards;
+  }
+  .hero-cta:hover { border-color: var(--white); }
+
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+  /* SHARED */
+  section { padding: 7rem 5rem; }
+  .max-w { max-width: 1100px; margin: 0 auto; }
+  .section-label-dark { font-size: 0.68rem; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 1rem; display: block; }
+  .section-title-dark { font-family: 'Libre Baskerville', serif; font-size: clamp(1.6rem, 2.5vw, 2.2rem); font-weight: 400; color: var(--white); line-height: 1.25; margin-bottom: 3rem; }
+
+  /* SERVICES */
+  .services { background: var(--navy-deep); }
+  .services .max-w { max-width: 1200px; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4.5rem; }
+  .service-head { display: flex; align-items: center; gap: 1.1rem; min-height: 76px; margin-bottom: 1.25rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border-dark); box-sizing: content-box; }
+  .service-icon { width: 76px; height: 76px; flex-shrink: 0; border-radius: 50%; object-fit: cover; background: var(--white); box-shadow: 0 0 0 3px rgba(255,255,255,0.08); }
+  .service h3 { font-family: 'Libre Baskerville', serif; font-size: 1.05rem; font-weight: 400; color: var(--white); line-height: 1.4; }
+  .service p { font-size: 0.875rem; font-weight: 300; color: rgba(255,255,255,0.55); line-height: 1.85; }
+
+  /* ABOUT */
+  .about { background: var(--navy-deep); border-top: 1px solid var(--border-dark); }
+  .about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 8rem; align-items: stretch; }
+  .about-inner > div:first-child p:last-child { margin-bottom: 0; }
+  .about p { font-size: 0.925rem; font-weight: 300; color: rgba(255,255,255,0.55); line-height: 1.9; margin-bottom: 1.25rem; }
+  .about-photo { position: relative; overflow: hidden; background: rgba(255,255,255,0.04); border: 1px solid var(--border-dark); }
+  .about-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; }
+  .placeholder-text { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.2); }
+
+  /* NEWS */
+  .news { background: var(--navy-deep); border-top: 1px solid var(--border-dark); }
+  .news-list { display: flex; flex-direction: column; }
+  .news-item { display: grid; grid-template-columns: 180px 1fr; gap: 3rem; padding: 2rem 0; border-top: 1px solid var(--border-dark); transition: transform 0.2s ease; }
+  .news-item:hover { transform: translateX(6px); }
+  .news-item:last-child { border-bottom: 1px solid var(--border-dark); }
+  .news-date { font-size: 0.75rem; font-weight: 400; letter-spacing: 0.08em; color: rgba(255,255,255,0.3); padding-top: 2px; }
+  .news-body h4 { font-size: 0.925rem; font-weight: 500; color: var(--white); margin-bottom: 0.5rem; line-height: 1.4; }
+  .news-body p { font-size: 0.85rem; font-weight: 300; color: rgba(255,255,255,0.55); line-height: 1.8; }
+
+  /* CLIENT LINKS */
+  .client-link { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.2); transition: border-color 0.2s; }
+  .client-link:hover { border-color: rgba(255,255,255,0.6); }
+
+  /* CONTACT */
+  .contact { background: var(--navy-deep); border-top: 1px solid var(--border-dark); }
+  .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 8rem; align-items: start; }
+  .contact-info p { font-size: 0.925rem; font-weight: 300; color: rgba(255,255,255,0.55); line-height: 1.9; margin-bottom: 2rem; }
+  .contact-detail { display: block; font-size: 0.875rem; font-weight: 300; color: rgba(255,255,255,0.6); text-decoration: none; margin-bottom: 0.75rem; transition: color 0.2s; }
+  .contact-detail:hover { color: var(--white); }
+  .contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
+  .contact-form label { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.3); display: block; margin-bottom: 0.4rem; }
+  .contact-form input, .contact-form textarea { width: 100%; background: transparent; border: none; border-bottom: 1px solid rgba(255,255,255,0.15); padding: 0.75rem 0; font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 300; color: var(--white); outline: none; transition: border-color 0.2s; resize: none; }
+  .contact-form input:focus, .contact-form textarea:focus { border-color: rgba(255,255,255,0.5); }
+  .contact-form input::placeholder, .contact-form textarea::placeholder { color: rgba(255,255,255,0.2); }
+  .form-status { font-size: 0.8rem; font-weight: 300; padding: 0.75rem 0; display: none; }
+  .form-status.success { color: #6ee7b7; display: block; }
+  .form-status.error { color: #fca5a5; display: block; }
+  .contact-form button { font-family: 'DM Sans', sans-serif; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--navy); background: var(--white); border: none; padding: 0.85rem 0; cursor: pointer; transition: opacity 0.2s; margin-top: 0.5rem; }
+  .contact-form button:hover { opacity: 0.85; }
+  .contact-form button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* FOOTER */
+  footer { background: var(--navy-deep); padding: 1.5rem 5rem; border-top: 1px solid var(--border-dark); display: flex; justify-content: space-between; align-items: center; }
+  .footer-name { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+  .footer-copy { font-size: 0.72rem; color: rgba(255,255,255,0.2); }
+
+  .fade { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade.in { opacity: 1; transform: translateY(0); }
+  .fade:nth-child(2) { transition-delay: 0.12s; }
+  .fade:nth-child(3) { transition-delay: 0.24s; }
+
+  @media (max-width: 860px) {
+    :root { --nav-h: 76px; }
+    .nav-logo img { height: 54px; }
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    section { padding: 5rem 1.5rem; }
+    .hero { padding: 2rem 1.5rem; padding-top: calc(var(--nav-h) + 2rem); min-height: auto; }
+    .hero-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-pattern { display: none; }
+    .about-inner, .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .about-photo { aspect-ratio: 4/5; }
+    .services-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .service-icon { width: 64px; height: 64px; }
+    .service-head { min-height: 64px; }
+    .news-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo"><img src="images/slettebo-logo.svg" alt="Slettebo Consulting"></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#news">News</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#services" class="mobile-link">Services</a>
+  <a href="#about" class="mobile-link">About</a>
+  <a href="#news" class="mobile-link">News</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+</div>
+
+<section class="hero">
+  <!-- Subtle geometric pattern right side -->
+  <div class="hero-pattern">
+    <svg viewBox="0 0 500 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="rgba(255,255,255,0.045)" stroke-width="1" fill="none">
+        <!-- Vertical lines -->
+        <line x1="100" y1="0" x2="100" y2="800"/>
+        <line x1="200" y1="0" x2="200" y2="800"/>
+        <line x1="300" y1="0" x2="300" y2="800"/>
+        <line x1="400" y1="0" x2="400" y2="800"/>
+        <!-- Horizontal lines -->
+        <line x1="0" y1="133" x2="500" y2="133"/>
+        <line x1="0" y1="266" x2="500" y2="266"/>
+        <line x1="0" y1="400" x2="500" y2="400"/>
+        <line x1="0" y1="533" x2="500" y2="533"/>
+        <line x1="0" y1="666" x2="500" y2="666"/>
+        <!-- Diagonal accent lines -->
+        <line x1="0" y1="0" x2="500" y2="800" stroke="rgba(255,255,255,0.025)"/>
+        <line x1="100" y1="0" x2="500" y2="533" stroke="rgba(255,255,255,0.025)"/>
+        <line x1="0" y1="133" x2="375" y2="800" stroke="rgba(255,255,255,0.025)"/>
+      </g>
+      <!-- Small accent dots at intersections -->
+      <g fill="rgba(255,255,255,0.07)">
+        <circle cx="100" cy="133" r="2"/>
+        <circle cx="200" cy="266" r="2"/>
+        <circle cx="300" cy="400" r="2"/>
+        <circle cx="400" cy="533" r="2"/>
+        <circle cx="100" cy="666" r="2"/>
+        <circle cx="300" cy="133" r="2"/>
+        <circle cx="400" cy="266" r="2"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="hero-inner">
+    <div>
+      <h1>Setting Projects Up For Success</h1>
+      <p>My top three insights from 30 years of project management experience are that 1) the quality of decision-making in projects varies widely, 2) most of the value is created in the front-end, and 3) an effective and intention-based governance framework is needed to regularly validate the business case and focus risk management going forward.</p>
+      <a href="#contact" class="hero-cta">Get in touch</a>
+    </div>
+    <div></div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="max-w">
+    <span class="section-label-dark">Services</span>
+    <h2 class="section-title-dark">Three pillars</h2>
+    <div class="services-grid">
+      <div class="service fade" style="transition-delay:0s">
+        <div class="service-head">
+          <img src="images/frontend-pm.png" alt="Front-End Project Management icon" class="service-icon">
+          <h3>Front-End Project Management</h3>
+        </div>
+        <p>In capital projects, most of the value — or failure — is locked in early, when uncertainty is high but spending is low. Robust Front-End Project Management to properly manage scope, risk, design, alternatives, and stakeholder alignment issues before funding requirements ramp-up is therefore essential. The typical format is a 1–3 days workshop with the core team.</p>
+      </div>
+      <div class="service fade" style="transition-delay:0.18s">
+        <div class="service-head">
+          <img src="images/quality-decisions.png" alt="Making Quality Decisions icon" class="service-icon">
+          <h3>Making Quality Decisions</h3>
+        </div>
+        <p>The human brain is not wired to make good decisions naturally, especially not when decision situations are unique or complex and/or when consequences are uncertain. The Decision Quality (DQ) framework for making better decisions is a Best Practice and easy-to-understand methodology that provides certainty — at the time when the decision is made — that the decision is of high quality.</p>
+      </div>
+      <div class="service fade" style="transition-delay:0.36s">
+        <div class="service-head">
+          <img src="images/stage-gate.png" alt="Stage Gate Assurance icon" class="service-icon">
+          <h3>Stage Gate Assurance</h3>
+        </div>
+        <p>Capital projects are typically matured through distinct project phases that are separated by stage-gates. Slettebo Consulting offers to lead stage-gate assurance reviews to provide independent views to Project Managers and Steering Committees on business case robustness and integrated risk management before moving to the next project phase.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="max-w">
+    <div class="about-inner">
+      <div>
+        <span class="section-label-dark">About</span>
+        <h2 class="section-title-dark">Øystein Knutsen</h2>
+        <p>In November 2024, I stepped down from the role as Shell Global Flagship Project Assurance Manager and founded Slettebo Consulting with the vision to support businesses and organisations to access value currently left on the table due to sub-optimal decision-making and planning in the front-end.</p>
+        <p>It has become increasingly clear to me that many project failures could easily have been avoided and many «good» projects could have become «great» projects by just applying existing Best Practice methodologies and tools. And importantly: these methodologies and tools are applicable to all type of industries.</p>
+        <p>I joined ExxonMobil in June 1995 and then Shell in January 2003 — nearly 30 years in two of the world's largest international oil & gas companies. I have been given opportunities that I could not even imagine when I graduated back in the mid-1990s, living and working in Norway, Australia, Malaysia, and Scotland.</p>
+      </div>
+      <div class="about-photo">
+        <img src="images/oystein-slettebo.jpg" alt="Øystein Knutsen">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="news" id="news">
+  <div class="max-w">
+    <span class="section-label-dark">News</span>
+    <h2 class="section-title-dark">Latest updates</h2>
+    <div class="news-list">
+      <div class="news-item fade">
+        <span class="news-date">January 19, 2026</span>
+        <div class="news-body">
+          <h4>Decision Quality learning session at OKEA</h4>
+          <p>Today I had the pleasure of facilitating a Decision Quality learning session at <a href="https://okea.no" target="_blank" rel="noopener" class="client-link">OKEA</a> as part of their journey towards Organisational Decision Quality (ODQ). Slettebo Consulting is very proud to be part of this journey, following other great companies such as Chevron, Pfizer, Lilly, NASA, and China Mobile.</p>
+        </div>
+      </div>
+      <div class="news-item fade">
+        <span class="news-date">December 17, 2025</span>
+        <div class="news-body">
+          <h4>Contract signed with OKEA for Decision Quality sessions</h4>
+          <p>A contract was signed with <a href="https://okea.no" target="_blank" rel="noopener" class="client-link">OKEA</a> for the delivery of 3 Decision Quality sessions in Q1 2026.</p>
+        </div>
+      </div>
+      <div class="news-item fade">
+        <span class="news-date">October 20–21, 2025</span>
+        <div class="news-body">
+          <h4>Framing workshop — Talisker discovery, Bergen</h4>
+          <p>It was a great privilege to facilitate the first Framing for the development of the recently announced Talisker discovery in a 2 days workshop in beautiful Bergen. A very enthusiastic <a href="https://okea.no" target="_blank" rel="noopener" class="client-link">OKEA</a> team embraced the approach and demonstrated strong focus on integration and value creation.</p>
+        </div>
+      </div>
+      <div class="news-item fade">
+        <span class="news-date">September 16–17, 2025</span>
+        <div class="news-body">
+          <h4>Brage Life Time Extension project — Bergen</h4>
+          <p>Facilitated the first Framing for the Brage Life Time Extension project. Brage came on stream in 1993 and <a href="https://okea.no" target="_blank" rel="noopener" class="client-link">OKEA</a> are now looking into how to best extend technical life of the Brage facilities beyond 2030.</p>
+        </div>
+      </div>
+      <div class="news-item fade">
+        <span class="news-date">June 11–12, 2025</span>
+        <div class="news-body">
+          <h4>Decision Quality session with OKEA Operated Assets Leadership</h4>
+          <p>Co-hosted a 2 days Decision Quality session with <a href="https://okea.no" target="_blank" rel="noopener" class="client-link">OKEA</a>'s Operated Assets Leadership team together with psychologist Jan-Ole Hesselberg.</p>
+        </div>
+      </div>
+      <div class="news-item fade">
+        <span class="news-date">May 15, 2025</span>
+        <div class="news-body">
+          <h4>Slettebo Consulting officially launched</h4>
+          <p>Today I officially launched my own consultancy company. My key insight from my 30 years career in the oil & gas industry is that a lot of value is locked in — or lost — in the front-end phase of the project.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="max-w">
+    <div class="contact-inner">
+      <div class="contact-info">
+        <span class="section-label-dark">Contact</span>
+        <h2 class="section-title-dark">Get in touch</h2>
+        <p>Our approach is intention-based, so it is important that we fully understand the customer's needs before presenting a concrete proposal. Please contact us to initiate the dialogue.</p>
+        <a href="mailto:oystein@slettebo-consulting.com" class="contact-detail">oystein@slettebo-consulting.com</a>
+        <a href="tel:+4799489618" class="contact-detail">+47 9948 9618</a>
+      </div>
+      <div>
+        <form class="contact-form" id="contact-form">
+          <div>
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required>
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="your@email.com" required>
+          </div>
+          <div>
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Tell us about your project…" required></textarea>
+          </div>
+          <div class="form-status" id="form-status"></div>
+          <button type="submit" id="form-btn">Send message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-name">Slettebo Consulting</span>
+  <span class="footer-copy">© 2025 Slettebo Consulting</span>
+</footer>
+
+<script>
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').classList.toggle('nav-scrolled', window.scrollY > 10);
+  });
+
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    });
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade').forEach(el => obs.observe(el));
+
+  const form = document.getElementById('contact-form');
+  const btn = document.getElementById('form-btn');
+  const status = document.getElementById('form-status');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    status.className = 'form-status';
+    status.textContent = '';
+    try {
+      const res = await fetch('https://formspree.io/f/REPLACE_WITH_YOUR_ID', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(form)
+      });
+      if (res.ok) {
+        status.className = 'form-status success';
+        status.textContent = 'Message sent. We will be in touch shortly.';
+        form.reset();
+      } else { throw new Error(); }
+    } catch {
+      status.className = 'form-status error';
+      status.textContent = 'Something went wrong. Please email us directly at oystein@slettebo-consulting.com';
+    }
+    btn.disabled = false;
+    btn.textContent = 'Send message';
+  });
+</script>
+</body>
+</html>
